@@ -1,0 +1,9 @@
+# Lightweight runtime requirements for Streamlit Community Cloud (~150-200 MB RAM, NO PyTorch!)
+streamlit>=1.50.0,<2.0.0
+onnxruntime>=1.19.0
+numpy>=1.26.0,<2.3.0
+pillow>=10.3.0
+opencv-python-headless>=4.10.0.84
+pyyaml>=6.0.1
+pandas>=2.2.0
+matplotlib>=3.9.0

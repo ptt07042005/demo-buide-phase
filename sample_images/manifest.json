@@ -1,0 +1,32 @@
+[
+  {
+    "file": "bdd100k_day_01_b1c66a42.jpg",
+    "timeofday": "day",
+    "source_id": "b1c66a42-6f7d68ca"
+  },
+  {
+    "file": "bdd100k_day_02_b1c9c847.jpg",
+    "timeofday": "day",
+    "source_id": "b1c9c847-3bda4659"
+  },
+  {
+    "file": "bdd100k_day_03_b1cac6a7.jpg",
+    "timeofday": "day",
+    "source_id": "b1cac6a7-04e33135"
+  },
+  {
+    "file": "bdd100k_night_01_b1c81faa.jpg",
+    "timeofday": "night",
+    "source_id": "b1c81faa-c80764c5"
+  },
+  {
+    "file": "bdd100k_night_02_b1ca2e5d.jpg",
+    "timeofday": "night",
+    "source_id": "b1ca2e5d-84cf9134"
+  },
+  {
+    "file": "bdd100k_night_03_b1ca8418.jpg",
+    "timeofday": "night",
+    "source_id": "b1ca8418-84a133a0"
+  }
+]

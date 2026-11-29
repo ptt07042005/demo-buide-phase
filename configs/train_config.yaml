@@ -1,0 +1,102 @@
+# Reproducible Experiment Configuration for M32 (BDD100K Subset -> 3 Milestones)
+
+project:
+  code: "M32"
+  title: "Fine-tune YOLO Detection trên BDD100K Subset"
+  seed: 42
+
+dataset:
+  hf_repo_id: "ChaymaeRami/BDD100kSubset"
+  # Each shard in ChaymaeRami/BDD100kSubset contains 1,000 images + matching BDD100K JSONs
+  train_shards:
+    - "shard_000"
+    - "shard_001"
+  val_shards:
+    - "shard_000"
+  # Target curated split sizes (locked seed=42 for strict Milestone comparison)
+  max_train_images: 1600
+  max_val_images: 300
+  max_test_images: 300
+  # Data cleaning & audit thresholds (on 1280x720 dashcam frames)
+  min_box_width_px: 4.0
+  min_box_height_px: 4.0
+  min_box_area_px: 24.0
+  drop_empty_images: true
+
+milestones:
+  m0_zeroshot:
+    id: "m0_zeroshot"
+    name: "M0 · Zero-shot Pretrained (COCO)"
+    short_name: "M0 Zero-shot"
+    base_weights: "yolo11n.pt"
+    onnx_filename: "m0_zeroshot_coco.onnx"
+    pt_filename: "m0_zeroshot_coco.pt"
+    imgsz: 640
+    is_coco_model: true
+    description: "Pretrained YOLO11n trên COCO (chưa fine-tune), map 8 class sang BDD100K để đo khoảng cách domain."
+
+  m1_baseline_ft:
+    id: "m1_baseline_ft"
+    name: "M1 · Baseline Fine-tune (YOLO11n Default)"
+    short_name: "M1 Baseline FT"
+    base_weights: "yolo11n.pt"
+    onnx_filename: "m1_baseline_ft.onnx"
+    pt_filename: "m1_baseline_ft.pt"
+    imgsz: 640
+    epochs: 30
+    batch: 16
+    lr0: 0.01
+    optimizer: "auto"
+    patience: 15
+    is_coco_model: false
+    train_kwargs:
+      mosaic: 1.0
+      fliplr: 0.5
+      flipud: 0.0
+    description: "Fine-tune vòng 1 với YOLO11n cấu hình mặc định (imgsz=640, 30 epochs) làm mốc cơ sở."
+
+  m2_pilot_ft:
+    id: "m2_pilot_ft"
+    name: "M2 · Pilot Fine-tune (YOLO11s Tuned)"
+    short_name: "M2 Pilot FT"
+    base_weights: "yolo11s.pt"
+    onnx_filename: "m2_pilot_ft.onnx"
+    pt_filename: "m2_pilot_ft.pt"
+    imgsz: 800
+    epochs: 50
+    batch: 12
+    lr0: 0.005
+    lrf: 0.01
+    optimizer: "AdamW"
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    cos_lr: true
+    patience: 15
+    is_coco_model: false
+    # Dashcam-aware augmentation tailored for BDD100K (night/glare/small traffic signs & lights)
+    train_kwargs:
+      hsv_h: 0.015
+      hsv_s: 0.75
+      hsv_v: 0.55
+      degrees: 0.0
+      translate: 0.1
+      scale: 0.6
+      shear: 0.0
+      fliplr: 0.5
+      flipud: 0.0
+      mosaic: 1.0
+      mixup: 0.1
+      copy_paste: 0.1
+      close_mosaic: 10
+    description: "Fine-tune tối ưu với YOLO11s, tăng imgsz=800 bắt vật thể nhỏ (đèn/biển báo), cos_lr & augmentation cho ảnh giao thông ngày/đêm."
+
+evaluation:
+  # Confidence threshold used for detection collection before COCO AP curve sweep
+  ap_conf_threshold: 0.001
+  # Operating point confidence threshold for Precision / Recall / Confusion Matrix / Demo default
+  op_conf_threshold: 0.25
+  nms_iou_threshold: 0.60
+  max_det: 300
+  # IoU threshold used for matching predictions to ground truth in Precision/Recall & Confusion Matrix
+  match_iou_threshold: 0.50
+  num_qualitative_panels: 8

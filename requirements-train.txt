@@ -1,0 +1,7 @@
+# Training & Export requirements (for Google Colab T4 / GPU workstation)
+-r requirements.txt
+ultralytics>=8.3.0
+huggingface_hub>=0.25.0
+onnx>=1.16.0
+onnxslim>=0.1.34
+tqdm>=4.66.0

@@ -1,0 +1,77 @@
+# Canonical 9-class BDD100K taxonomy for M32
+# Note: Original BDD100K class `train` (~0.01% of boxes) is intentionally dropped
+# during Data Audit to prevent unstable/noisy mAP on subset training.
+
+dataset_name: "BDD100K Subset (M32 Curated 9-Class)"
+
+names:
+  0: person
+  1: rider
+  2: car
+  3: truck
+  4: bus
+  5: motor
+  6: bike
+  7: traffic light
+  8: traffic sign
+
+# Normalize category aliases across BDD100K 2018, BDD100K 2020, and Roboflow/CVAT team exports
+aliases:
+  person: person
+  pedestrian: person
+  rider: rider
+  car: car
+  truck: truck
+  bus: bus
+  motor: motor
+  motorcycle: motor
+  motorbike: motor
+  bike: bike
+  bicycle: bike
+  traffic light: traffic light
+  traffic_light: traffic light
+  traffic sign: traffic sign
+  traffic_sign: traffic sign
+
+# Ignored classes (recorded in audit stats, excluded from training/eval)
+ignored_classes:
+  - train
+  - other vehicle
+  - other person
+  - trailer
+
+# Explicit COCO-80 class ID -> Canonical BDD100K 9-class ID mapping for M0 Zero-shot evaluation
+# Unmapped BDD100K classes: `rider` (1) has no COCO equivalent.
+# COCO `stop sign` (11) is mapped to `traffic sign` (8) for full fairness to COCO,
+# though general speed/directional/warning signs remain unseen by COCO.
+coco_to_bdd_id:
+  0: 0   # COCO person        -> BDD person
+  2: 2   # COCO car           -> BDD car
+  7: 3   # COCO truck         -> BDD truck
+  5: 4   # COCO bus           -> BDD bus
+  3: 5   # COCO motorcycle    -> BDD motor
+  1: 6   # COCO bicycle       -> BDD bike
+  9: 7   # COCO traffic light -> BDD traffic light
+  11: 8  # COCO stop sign     -> BDD traffic sign (partial match only)
+
+# 7 strictly shared classes between COCO and BDD100K for apples-to-apples domain-gap analysis
+coco_shared_bdd_ids:
+  - 0  # person
+  - 2  # car
+  - 3  # truck
+  - 4  # bus
+  - 5  # motor
+  - 6  # bike
+  - 7  # traffic light
+
+# Distinct RGB colors for clean bounding-box rendering
+colors:
+  person: [239, 68, 68]         # Red
+  rider: [249, 115, 22]         # Orange
+  car: [59, 130, 246]           # Blue
+  truck: [139, 92, 246]         # Purple
+  bus: [236, 72, 153]           # Pink
+  motor: [234, 179, 8]          # Yellow
+  bike: [20, 184, 166]          # Teal
+  traffic light: [34, 197, 94]  # Green
+  traffic sign: [6, 182, 212]   # Cyan
