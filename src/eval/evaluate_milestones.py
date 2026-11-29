@@ -282,6 +282,7 @@ def run_milestone_evaluation(
             }
 
         avg_ms = float(np.mean(latencies)) if latencies else 0.0
+        actual_imgsz = int(detector.input_hw[0])
         milestone_results[m_info.milestone_id] = {
             "milestone_id": m_info.milestone_id,
             "name": m_info.name,
@@ -289,7 +290,7 @@ def run_milestone_evaluation(
             "description": m_info.description,
             "onnx_filename": m_info.onnx_path.name,
             "onnx_size_mb": m_info.onnx_size_mb,
-            "imgsz": m_info.imgsz,
+            "imgsz": actual_imgsz,
             "is_coco_model": m_info.is_coco_model,
             "avg_latency_ms": round(avg_ms, 2),
             "avg_fps": round(1000.0 / avg_ms, 2) if avg_ms > 0 else 0.0,
