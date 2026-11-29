@@ -1,32 +1,58 @@
 [
   {
-    "file": "bdd100k_day_01_b1c66a42.jpg",
-    "timeofday": "day",
-    "source_id": "b1c66a42-6f7d68ca"
+    "file": "sample_01_daytime_b1d0a191.jpg",
+    "timeofday": "daytime",
+    "weather": "snowy",
+    "scene": "city street",
+    "num_gt_boxes": 38
   },
   {
-    "file": "bdd100k_day_02_b1c9c847.jpg",
-    "timeofday": "day",
-    "source_id": "b1c9c847-3bda4659"
+    "file": "sample_02_daytime_b1f4491b.jpg",
+    "timeofday": "daytime",
+    "weather": "overcast",
+    "scene": "highway",
+    "num_gt_boxes": 36
   },
   {
-    "file": "bdd100k_day_03_b1cac6a7.jpg",
-    "timeofday": "day",
-    "source_id": "b1cac6a7-04e33135"
+    "file": "sample_03_daytime_b2046bcf.jpg",
+    "timeofday": "daytime",
+    "weather": "snowy",
+    "scene": "city street",
+    "num_gt_boxes": 36
   },
   {
-    "file": "bdd100k_night_01_b1c81faa.jpg",
+    "file": "sample_04_night_b21bfb83.jpg",
     "timeofday": "night",
-    "source_id": "b1c81faa-c80764c5"
+    "weather": "clear",
+    "scene": "city street",
+    "num_gt_boxes": 41
   },
   {
-    "file": "bdd100k_night_02_b1ca2e5d.jpg",
+    "file": "sample_05_night_b255cd6c.jpg",
     "timeofday": "night",
-    "source_id": "b1ca2e5d-84cf9134"
+    "weather": "snowy",
+    "scene": "city street",
+    "num_gt_boxes": 36
   },
   {
-    "file": "bdd100k_night_03_b1ca8418.jpg",
+    "file": "sample_06_night_b1ca2e5d.jpg",
     "timeofday": "night",
-    "source_id": "b1ca8418-84a133a0"
+    "weather": "clear",
+    "scene": "city street",
+    "num_gt_boxes": 35
+  },
+  {
+    "file": "sample_07_dawn_dusk_b27098c3.jpg",
+    "timeofday": "dawn/dusk",
+    "weather": "clear",
+    "scene": "city street",
+    "num_gt_boxes": 37
+  },
+  {
+    "file": "sample_08_dawn_dusk_b1d10d08.jpg",
+    "timeofday": "dawn/dusk",
+    "weather": "clear",
+    "scene": "city street",
+    "num_gt_boxes": 28
   }
 ]

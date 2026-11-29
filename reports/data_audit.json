@@ -1,0 +1,102 @@
+{
+  "source_mode": "bdd100k_json",
+  "seed": 42,
+  "class_names": [
+    "person",
+    "rider",
+    "car",
+    "truck",
+    "bus",
+    "motor",
+    "bike",
+    "traffic light",
+    "traffic sign"
+  ],
+  "splits": {
+    "train": {
+      "images": 700,
+      "boxes": 12579
+    },
+    "val": {
+      "images": 150,
+      "boxes": 2758
+    },
+    "test": {
+      "images": 150,
+      "boxes": 2688
+    }
+  },
+  "cleaning_stats": {
+    "raw_boxes_total": 18071,
+    "dropped_duplicate_boxes": 1,
+    "kept_boxes_total": 18025,
+    "dropped_tiny_boxes": 39,
+    "dropped_ignored_class": 2,
+    "dropped_degenerate_boxes": 4
+  },
+  "class_distribution_total": {
+    "person": 1236,
+    "rider": 50,
+    "car": 9962,
+    "truck": 442,
+    "bus": 175,
+    "motor": 36,
+    "bike": 78,
+    "traffic light": 2591,
+    "traffic sign": 3455
+  },
+  "class_distribution_by_split": {
+    "train": {
+      "person": 847,
+      "rider": 33,
+      "car": 6936,
+      "truck": 297,
+      "bus": 118,
+      "motor": 23,
+      "bike": 58,
+      "traffic light": 1831,
+      "traffic sign": 2436
+    },
+    "val": {
+      "person": 192,
+      "rider": 8,
+      "car": 1520,
+      "truck": 76,
+      "bus": 29,
+      "motor": 7,
+      "bike": 10,
+      "traffic light": 395,
+      "traffic sign": 521
+    },
+    "test": {
+      "person": 197,
+      "rider": 9,
+      "car": 1506,
+      "truck": 69,
+      "bus": 28,
+      "motor": 6,
+      "bike": 10,
+      "traffic light": 365,
+      "traffic sign": 498
+    }
+  },
+  "box_size_distribution": {
+    "small (<32^2 px)": 10043,
+    "medium (32^2-96^2 px)": 5751,
+    "large (>96^2 px)": 2231
+  },
+  "timeofday_distribution": {
+    "daytime": 528,
+    "dawn/dusk": 72,
+    "night": 399,
+    "undefined": 1
+  },
+  "weather_distribution": {
+    "clear": 556,
+    "rainy": 63,
+    "undefined": 104,
+    "snowy": 82,
+    "overcast": 127,
+    "partly cloudy": 68
+  }
+}

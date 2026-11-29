@@ -1,0 +1,48 @@
+{
+  "dataset_dir": "/content/m32_project/data/processed/bdd100k_yolo",
+  "num_classes": 9,
+  "splits": {
+    "train": {
+      "images": 700,
+      "labels": 700,
+      "boxes": 12579
+    },
+    "val": {
+      "images": 150,
+      "labels": 150,
+      "boxes": 2758
+    },
+    "test": {
+      "images": 150,
+      "labels": 150,
+      "boxes": 2688
+    }
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "issue_counts": {
+    "missing_labels": 0,
+    "orphan_labels": 0,
+    "invalid_class_ids": 0,
+    "out_of_bounds_boxes": 0,
+    "zero_area_boxes": 0,
+    "malformed_lines": 0,
+    "empty_label_files": 0
+  },
+  "sample_issues": {},
+  "class_counts": {
+    "person": 1236,
+    "rider": 50,
+    "car": 9962,
+    "truck": 442,
+    "bus": 175,
+    "motor": 36,
+    "bike": 78,
+    "traffic light": 2591,
+    "traffic sign": 3455
+  },
+  "qa_passed": true
+}
