@@ -1,6 +1,10 @@
 # M32 — Fine-tune YOLO Detection trên BDD100K Subset
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ptt07042005/demo-buide-phase/blob/main/notebooks/M32_BDD100K_YOLO_Colab.ipynb)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://m32-bdd100k-yolo-demo.streamlit.app/)
+
+- **Live Web Demo:** https://m32-bdd100k-yolo-demo.streamlit.app/
+- **Hướng dẫn Demo chi tiết (Playbook + Ảnh Hero + Q&A):** [docs/demo_guide.md](docs/demo_guide.md)
 
 Hệ thống end-to-end cho đề tài **M32 (Build Phase — Catalogue mở rộng)**: huấn luyện, kiểm định, đánh giá 3 mốc (**Baseline → Pilot**) và triển khai Web Inference Demo miễn phí cho bài toán phát hiện đối tượng giao thông từ camera hành trình (**BDD100K Subset**).
 
@@ -98,6 +102,7 @@ Khi nhóm 5 người hoàn thành review/gán nhãn bổ sung trên **Roboflow**
 │   ├── classes.yaml                  # 9 class BDD100K, alias & mapping COCO -> BDD100K
 │   └── train_config.yaml             # Cấu hình subset & siêu tham số 3 mốc M0/M1/M2
 ├── docs/
+│   ├── demo_guide.md                 # Kịch bản & hướng dẫn Demo chi tiết (kèm ảnh Hero & Q&A)
 │   ├── labeling_guideline.md         # Quy chuẩn gán nhãn & QA cho nhóm 5 người
 │   └── team_plan.md                  # Bảng phân công 5 thành viên (MVP -> Final)
 ├── notebooks/
